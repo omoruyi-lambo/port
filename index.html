@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Deskon Academy — Student Portfolio Platform</title>
+  <meta name="description" content="Explore the next generation of Nigerian tech talent. Deskon Academy's student portfolio showcase platform."/>
+  <link rel="stylesheet" href="style.css"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+</head>
+<body>
+
+<!-- LOADING SCREEN -->
+<div class="loading-screen" id="loadingScreen">
+  <div class="loading-rings">
+    <div class="loading-ring"></div>
+    <div class="loading-ring"></div>
+    <div class="loading-ring"></div>
+  </div>
+  <div class="loading-logo">Desk<span>on</span></div>
+  <div class="loading-bar-wrap"><div class="loading-bar"></div></div>
+</div>
+
+<!-- NOISE -->
+<div class="noise-overlay"></div>
+
+<!-- PARTICLES -->
+<div class="particles-bg" id="particlesBg"></div>
+
+<!-- NAVBAR -->
+<nav class="navbar" id="navbar">
+  <a href="index.html" class="nav-logo">
+    <div class="logo-icon"><i class="fas fa-graduation-cap"></i></div>
+    <span class="logo-text">Desk<span>on</span> Academy</span>
+  </a>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="index.html" class="nav-link active">Home</a></li>
+    <li><a href="students.html" class="nav-link">Students</a></li>
+    <li><a href="#tracks" class="nav-link">Tracks</a></li>
+    <li><a href="#about" class="nav-link">About</a></li>
+    <li><a href="students.html" class="nav-cta"><i class="fas fa-users"></i> Explore Talent</a></li>
+  </ul>
+  <div class="hamburger" id="hamburger" onclick="toggleNav()">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero-section">
+  <div class="hero-bg"></div>
+  <div class="hero-gradient"></div>
+
+  <!-- Glow orbs -->
+  <div class="glow-orb" style="width:600px;height:600px;background:rgba(33,67,255,0.12);top:-200px;left:-200px;--dur:12s;--dx:60px;--dy:40px;"></div>
+  <div class="glow-orb" style="width:400px;height:400px;background:rgba(0,212,255,0.08);bottom:-100px;right:-100px;--dur:9s;--dx:-40px;--dy:-50px;"></div>
+
+  <div class="hero-content">
+    <div class="hero-badge">
+      <i class="fas fa-star"></i>
+      Nigeria's Premier Tech Academy
+    </div>
+    <h1 class="hero-title">
+      Meet the Future of<br>
+      <span class="gradient-text shimmer-text">African Tech Talent</span>
+    </h1>
+    <p class="hero-sub">
+      Discover brilliantly trained developers, designers, data scientists, and engineers from Deskon Academy — ready to build, ship, and transform industries.
+    </p>
+    <div class="hero-actions">
+      <a href="students.html" class="btn-primary">
+        <i class="fas fa-users"></i>
+        <span>Explore Students</span>
+      </a>
+      <a href="#tracks" class="btn-outline">
+        <i class="fas fa-code"></i>
+        Browse Tracks
+      </a>
+    </div>
+
+    <div class="hero-stats">
+      <div class="stat-item">
+        <span class="stat-number count-up" data-target="240">0</span>
+        <span class="stat-label">Graduates</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-number count-up" data-target="7">0</span>
+        <span class="stat-label">Cohorts</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-number count-up" data-target="6">0</span>
+        <span class="stat-label">Tech Tracks</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-number count-up" data-target="92">0</span>
+        <span class="stat-label">% Job Ready</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="scroll-indicator">
+    <div class="scroll-mouse"></div>
+    <span>Scroll</span>
+  </div>
+  <div class="hero-bottom-fade"></div>
+</section>
+
+<!-- TRACKS SECTION -->
+<section class="section" id="tracks">
+  <div class="section-bg-wrap">
+    <div class="section-bg-img tracks-bg-img loaded" data-parallax="0.3"></div>
+    <div class="section-bg-overlay tracks-bg-overlay"></div>
+  </div>
+  <div class="container">
+    <div class="section-header reveal">
+      <div class="section-tag"><i class="fas fa-layer-group"></i> Learning Tracks</div>
+      <h2 class="section-title">What Our Students Build</h2>
+      <p class="section-desc">Six intensive training tracks designed around real-world industry demands across the African tech ecosystem.</p>
+    </div>
+
+    <div class="tracks-grid">
+      <div class="track-card reveal delay-1" style="--card-color:#2143FF;--float-dur:7s;--float-delay:0s" onclick="filterAndGo('Full-Stack Development')">
+        <div class="track-icon"><i class="fas fa-layer-group"></i></div>
+        <div class="track-name">Full-Stack Development</div>
+        <div class="track-desc">Master both frontend and backend technologies. Build complete web applications from database to deployment.</div>
+        <div class="track-students"><i class="fas fa-user-graduate"></i> 87 graduates</div>
+      </div>
+      <div class="track-card reveal delay-2" style="--card-color:#00D4FF;--float-dur:6s;--float-delay:0.5s" onclick="filterAndGo('UI/UX Design')">
+        <div class="track-icon" style="color:#00D4FF"><i class="fas fa-pen-nib"></i></div>
+        <div class="track-name">UI/UX Design</div>
+        <div class="track-desc">Design beautiful, user-centred digital products. From research and wireframes to high-fidelity prototypes.</div>
+        <div class="track-students"><i class="fas fa-user-graduate"></i> 54 graduates</div>
+      </div>
+      <div class="track-card reveal delay-3" style="--card-color:#A855F7;--float-dur:8s;--float-delay:1s" onclick="filterAndGo('Backend Development')">
+        <div class="track-icon" style="color:#A855F7"><i class="fas fa-server"></i></div>
+        <div class="track-name">Backend Development</div>
+        <div class="track-desc">Build scalable APIs, microservices, and cloud-native systems. Deep dive into databases and architecture.</div>
+        <div class="track-students"><i class="fas fa-user-graduate"></i> 42 graduates</div>
+      </div>
+      <div class="track-card reveal delay-4" style="--card-color:#FF6B6B;--float-dur:7.5s;--float-delay:0.3s" onclick="filterAndGo('Mobile Development')">
+        <div class="track-icon" style="color:#FF6B6B"><i class="fas fa-mobile-alt"></i></div>
+        <div class="track-name">Mobile Development</div>
+        <div class="track-desc">Build native-quality mobile apps for Android and iOS using React Native and Flutter.</div>
+        <div class="track-students"><i class="fas fa-user-graduate"></i> 31 graduates</div>
+      </div>
+      <div class="track-card reveal delay-5" style="--card-color:#00E676;--float-dur:9s;--float-delay:0.8s" onclick="filterAndGo('Data Science & AI')">
+        <div class="track-icon" style="color:#00E676"><i class="fas fa-brain"></i></div>
+        <div class="track-name">Data Science & AI</div>
+        <div class="track-desc">Harness machine learning and data analysis to uncover insights and build intelligent systems.</div>
+        <div class="track-students"><i class="fas fa-user-graduate"></i> 19 graduates</div>
+      </div>
+      <div class="track-card reveal delay-6" style="--card-color:#FFD700;--float-dur:6.5s;--float-delay:0.2s" onclick="filterAndGo('Cybersecurity')">
+        <div class="track-icon" style="color:#FFD700"><i class="fas fa-shield-alt"></i></div>
+        <div class="track-name">Cybersecurity</div>
+        <div class="track-desc">Protect digital assets and infrastructure. Master ethical hacking, threat analysis, and security engineering.</div>
+        <div class="track-students"><i class="fas fa-user-graduate"></i> 14 graduates</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURED STUDENTS -->
+<section class="section" id="featured" style="background: linear-gradient(180deg, transparent 0%, rgba(33,67,255,0.04) 50%, transparent 100%);">
+  <div class="section-bg-wrap">
+    <div class="section-bg-img featured-bg-img loaded" data-parallax="0.25"></div>
+    <div class="section-bg-overlay featured-bg-overlay"></div>
+  </div>  <div class="container">
+    <div class="section-header reveal">
+      <div class="section-tag"><i class="fas fa-star"></i> Featured Talent</div>
+      <h2 class="section-title">Spotlight Students</h2>
+      <p class="section-desc">A glimpse at some of the exceptional talent Deskon Academy has produced this cohort.</p>
+    </div>
+    <div class="featured-grid" id="featuredGrid">
+      <!-- Rendered by JS -->
+    </div>
+    <div style="text-align:center;margin-top:48px;" class="reveal">
+      <a href="students.html" class="btn-primary">
+        <i class="fas fa-users"></i>
+        <span>View All Students</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT SECTION -->
+<section class="section" id="about">
+  <div class="section-bg-wrap">
+    <div class="section-bg-img about-bg-img loaded" data-parallax="0.2"></div>
+    <div class="section-bg-overlay about-bg-overlay"></div>
+  </div>
+  <div class="container">
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center;" id="aboutGrid">
+      <div class="reveal-left">
+        <div class="section-tag" style="margin-bottom:20px;"><i class="fas fa-info-circle"></i> About the Academy</div>
+        <h2 class="section-title" style="text-align:left;">Building Africa's<br><span style="color:var(--accent);">Tech Future</span></h2>
+        <p style="color:var(--muted);line-height:1.9;margin-bottom:24px;font-size:0.95rem;">
+          Deskon Academy is Nigeria's fastest-growing tech training institution. We run intensive, job-focused cohort programs that transform driven individuals into world-class software engineers, designers, and data scientists.
+        </p>
+        <p style="color:var(--muted);line-height:1.9;margin-bottom:32px;font-size:0.95rem;">
+          Our graduates are building products used by thousands, working at top startups, landing freelance contracts globally, and shipping open-source tools that matter.
+        </p>
+        <div style="display:flex;gap:32px;flex-wrap:wrap;">
+          <div>
+            <div style="font-family:'Plus Jakarta Sans',sans-serif;font-size:2rem;font-weight:800;color:var(--accent);">7+</div>
+            <div style="font-size:0.85rem;color:var(--muted);">Cohorts Completed</div>
+          </div>
+          <div>
+            <div style="font-family:'Plus Jakarta Sans',sans-serif;font-size:2rem;font-weight:800;color:var(--accent);">6</div>
+            <div style="font-size:0.85rem;color:var(--muted);">Expert Instructors</div>
+          </div>
+          <div>
+            <div style="font-family:'Plus Jakarta Sans',sans-serif;font-size:2rem;font-weight:800;color:var(--accent);">₦0</div>
+            <div style="font-size:0.85rem;color:var(--muted);">Upfront Tuition</div>
+          </div>
+        </div>
+      </div>
+      <div class="reveal-right" style="position:relative;">
+        <div style="border-radius:24px;overflow:hidden;position:relative;">
+          <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=800&h=600&fit=crop" alt="Deskon Academy students" style="width:100%;display:block;filter:brightness(0.75) saturate(1.2);" />
+          <div style="position:absolute;inset:0;background:linear-gradient(135deg,rgba(33,67,255,0.15),transparent);"></div>
+        </div>
+        <div style="position:absolute;bottom:-20px;right:-20px;background:linear-gradient(135deg,var(--primary),var(--accent));border-radius:16px;padding:20px 24px;box-shadow:var(--shadow-blue);">
+          <div style="font-family:'Plus Jakarta Sans',sans-serif;font-size:1.8rem;font-weight:800;color:white;">240+</div>
+          <div style="font-size:0.8rem;color:rgba(255,255,255,0.8);font-weight:500;">Alumni & Counting</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA BANNER -->
+<section class="section">
+  <div class="section-bg-wrap">
+    <div class="section-bg-img cta-bg-img loaded" data-parallax="0.15"></div>
+  </div>
+  <div class="container">
+    <div style="background:linear-gradient(135deg,rgba(33,67,255,0.2),rgba(0,212,255,0.1));border:1px solid rgba(33,67,255,0.35);border-radius:28px;padding:72px 5%;text-align:center;position:relative;overflow:hidden;" class="reveal">
+      <div class="glow-orb" style="width:400px;height:400px;background:rgba(33,67,255,0.12);top:-100px;left:-100px;--dur:8s;"></div>
+      <div class="glow-orb" style="width:300px;height:300px;background:rgba(0,212,255,0.08);bottom:-80px;right:-80px;--dur:11s;"></div>
+      <div style="position:relative;z-index:2;">
+        <div class="section-tag" style="margin:0 auto 20px;"><i class="fas fa-briefcase"></i> For Recruiters & Employers</div>
+        <h2 style="font-size:clamp(1.8rem,4vw,2.8rem);font-weight:800;letter-spacing:-0.03em;margin-bottom:16px;">Find Your Next<br><span style="color:var(--accent);">Top Tech Hire</span></h2>
+        <p style="color:var(--muted);max-width:500px;margin:0 auto 36px;line-height:1.8;">
+          Every Deskon Academy graduate is portfolio-verified, project-tested, and ready to contribute from day one. No fluff, just builders.
+        </p>
+        <a href="students.html" class="btn-primary" style="display:inline-flex;">
+          <i class="fas fa-search"></i>
+          <span>Browse All Talent</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <div class="nav-logo" style="margin-bottom:12px;">
+        <div class="logo-icon" style="width:34px;height:34px;font-size:0.95rem;"><i class="fas fa-graduation-cap"></i></div>
+        <span class="logo-text">Desk<span>on</span> Academy</span>
+      </div>
+      <p>Nigeria's premier intensive tech training program. We build the next generation of African software engineers, designers, and data scientists.</p>
+    </div>
+    <div>
+      <div class="footer-col-title">Platform</div>
+      <div class="footer-links">
+        <a href="index.html" class="footer-link">Home</a>
+        <a href="students.html" class="footer-link">Student Directory</a>
+        <a href="#tracks" class="footer-link">Learning Tracks</a>
+        <a href="#about" class="footer-link">About</a>
+      </div>
+    </div>
+    <div>
+      <div class="footer-col-title">Academy</div>
+      <div class="footer-links">
+        <a href="#" class="footer-link">Apply for Cohort 08</a>
+        <a href="#" class="footer-link">Hire Our Graduates</a>
+        <a href="#" class="footer-link">Become an Instructor</a>
+        <a href="#" class="footer-link">Contact Us</a>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2024 Deskon Academy. Built with 🔵 in Nigeria.</span>
+    <div class="footer-socials">
+      <a href="#" class="footer-social"><i class="fab fa-twitter"></i></a>
+      <a href="#" class="footer-social"><i class="fab fa-linkedin-in"></i></a>
+      <a href="#" class="footer-social"><i class="fab fa-instagram"></i></a>
+      <a href="#" class="footer-social"><i class="fab fa-github"></i></a>
+    </div>
+  </div>
+</footer>
+
+<script src="students.js"></script>
+<script src="script.js"></script>
+<script>
+  // Render featured students (first 3)
+  const featuredGrid = document.getElementById('featuredGrid');
+  students.slice(0, 3).forEach((s, i) => {
+    featuredGrid.innerHTML += buildStudentCard(s, i);
+  });
+
+  function filterAndGo(track) {
+    sessionStorage.setItem('filterTrack', track);
+    window.location.href = 'students.html';
+  }
+
+  // About grid responsive
+  function checkAboutGrid() {
+    const grid = document.getElementById('aboutGrid');
+    if (window.innerWidth < 768) {
+      grid.style.gridTemplateColumns = '1fr';
+    } else {
+      grid.style.gridTemplateColumns = '1fr 1fr';
+    }
+  }
+  checkAboutGrid();
+  window.addEventListener('resize', checkAboutGrid);
+</script>
+</body>
+</html>

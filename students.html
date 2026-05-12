@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Student Directory — Deskon Academy</title>
+  <meta name="description" content="Browse all Deskon Academy graduates and their portfolios."/>
+  <link rel="stylesheet" href="style.css"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+</head>
+<body>
+
+<!-- LOADING -->
+<div class="loading-screen" id="loadingScreen">
+  <div class="loading-rings">
+    <div class="loading-ring"></div>
+    <div class="loading-ring"></div>
+    <div class="loading-ring"></div>
+  </div>
+  <div class="loading-logo">Desk<span>on</span></div>
+  <div class="loading-bar-wrap"><div class="loading-bar"></div></div>
+</div>
+
+<div class="noise-overlay"></div>
+<div class="particles-bg" id="particlesBg"></div>
+
+<!-- NAVBAR -->
+<nav class="navbar" id="navbar">
+  <a href="index.html" class="nav-logo">
+    <div class="logo-icon"><i class="fas fa-graduation-cap"></i></div>
+    <span class="logo-text">Desk<span>on</span> Academy</span>
+  </a>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="index.html" class="nav-link">Home</a></li>
+    <li><a href="students.html" class="nav-link active">Students</a></li>
+    <li><a href="index.html#tracks" class="nav-link">Tracks</a></li>
+    <li><a href="index.html#about" class="nav-link">About</a></li>
+    <li><a href="index.html#about" class="nav-cta"><i class="fas fa-paper-plane"></i> Apply Now</a></li>
+  </ul>
+  <div class="hamburger" id="hamburger" onclick="toggleNav()">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- DIRECTORY HERO -->
+<div class="directory-hero section" style="padding-top:160px;padding-bottom:20px;">
+  <div class="directory-bg"></div>
+  <div class="directory-bg-grad"></div>
+  <div class="glow-orb" style="width:500px;height:500px;background:rgba(33,67,255,0.1);top:-200px;right:-200px;--dur:14s;"></div>
+
+  <div class="section-tag reveal" style="margin:0 auto 20px;"><i class="fas fa-users"></i> Student Directory</div>
+  <h1 class="section-title reveal" style="font-size:clamp(2.2rem,5vw,3.5rem);">Explore Our <span style="color:var(--accent);">Talent Pool</span></h1>
+  <p class="section-desc reveal delay-1">
+    Browse portfolios from <strong style="color:var(--text)" id="totalCount">0</strong> Deskon Academy graduates across <strong style="color:var(--text)">6</strong> tech tracks.
+  </p>
+</div>
+
+<!-- SEARCH & FILTER -->
+<div class="section" style="padding-top:16px;padding-bottom:48px;">
+  <div class="search-bar-wrap reveal">
+    <input type="text" class="search-bar" id="searchInput" placeholder="Search by name, skill, or tech track..." oninput="filterStudents()"/>
+    <i class="fas fa-search search-icon"></i>
+  </div>
+
+  <div class="filter-tabs reveal delay-1" id="filterTabs">
+    <button class="filter-tab active" data-track="All" onclick="setFilter(this,'All')">
+      <i class="fas fa-th-large"></i> All Students
+    </button>
+    <button class="filter-tab" data-track="Full-Stack Development" onclick="setFilter(this,'Full-Stack Development')">
+      <i class="fas fa-layer-group"></i> Full-Stack
+    </button>
+    <button class="filter-tab" data-track="UI/UX Design" onclick="setFilter(this,'UI/UX Design')">
+      <i class="fas fa-pen-nib"></i> UI/UX Design
+    </button>
+    <button class="filter-tab" data-track="Backend Development" onclick="setFilter(this,'Backend Development')">
+      <i class="fas fa-server"></i> Backend
+    </button>
+    <button class="filter-tab" data-track="Mobile Development" onclick="setFilter(this,'Mobile Development')">
+      <i class="fas fa-mobile-alt"></i> Mobile
+    </button>
+    <button class="filter-tab" data-track="Data Science & AI" onclick="setFilter(this,'Data Science & AI')">
+      <i class="fas fa-brain"></i> Data & AI
+    </button>
+    <button class="filter-tab" data-track="Cybersecurity" onclick="setFilter(this,'Cybersecurity')">
+      <i class="fas fa-shield-alt"></i> Security
+    </button>
+  </div>
+
+  <!-- RESULTS INFO -->
+  <div style="max-width:1200px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-bottom:24px;padding:0 5%;">
+    <div style="font-size:0.9rem;color:var(--muted);">
+      Showing <strong style="color:var(--text)" id="resultCount">0</strong> students
+    </div>
+    <div style="display:flex;align-items:center;gap:8px;">
+      <span style="font-size:0.85rem;color:var(--muted);">
+        <i class="fas fa-circle" style="color:var(--success);font-size:0.6rem;"></i> Available for internship
+      </span>
+    </div>
+  </div>
+
+  <!-- GRID -->
+  <div class="students-grid" id="studentsGrid">
+    <!-- Rendered by JS -->
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <div class="nav-logo" style="margin-bottom:12px;">
+        <div class="logo-icon" style="width:34px;height:34px;font-size:0.95rem;"><i class="fas fa-graduation-cap"></i></div>
+        <span class="logo-text">Desk<span>on</span> Academy</span>
+      </div>
+      <p>Nigeria's premier intensive tech training program. Building the next generation of African tech talent.</p>
+    </div>
+    <div>
+      <div class="footer-col-title">Platform</div>
+      <div class="footer-links">
+        <a href="index.html" class="footer-link">Home</a>
+        <a href="students.html" class="footer-link">Student Directory</a>
+        <a href="index.html#tracks" class="footer-link">Learning Tracks</a>
+      </div>
+    </div>
+    <div>
+      <div class="footer-col-title">Academy</div>
+      <div class="footer-links">
+        <a href="#" class="footer-link">Apply for Cohort 08</a>
+        <a href="#" class="footer-link">Hire Our Graduates</a>
+        <a href="#" class="footer-link">Contact Us</a>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2024 Deskon Academy. Built with 🔵 in Nigeria.</span>
+    <div class="footer-socials">
+      <a href="#" class="footer-social"><i class="fab fa-twitter"></i></a>
+      <a href="#" class="footer-social"><i class="fab fa-linkedin-in"></i></a>
+      <a href="#" class="footer-social"><i class="fab fa-instagram"></i></a>
+      <a href="#" class="footer-social"><i class="fab fa-github"></i></a>
+    </div>
+  </div>
+</footer>
+
+<script src="students.js"></script>
+<script src="script.js"></script>
+<script>
+  let activeTrack = 'All';
+  let searchTerm = '';
+
+  // Set total count
+  document.getElementById('totalCount').textContent = students.length;
+
+  // Check for saved filter from homepage
+  const savedFilter = sessionStorage.getItem('filterTrack');
+  if (savedFilter) {
+    activeTrack = savedFilter;
+    sessionStorage.removeItem('filterTrack');
+    document.querySelectorAll('.filter-tab').forEach(t => {
+      t.classList.toggle('active', t.dataset.track === savedFilter);
+    });
+  }
+
+  function setFilter(el, track) {
+    activeTrack = track;
+    document.querySelectorAll('.filter-tab').forEach(t => t.classList.remove('active'));
+    el.classList.add('active');
+    filterStudents();
+  }
+
+  function filterStudents() {
+    searchTerm = document.getElementById('searchInput').value.toLowerCase();
+    const grid = document.getElementById('studentsGrid');
+
+    const filtered = students.filter(s => {
+      const matchTrack = activeTrack === 'All' || s.track === activeTrack;
+      const matchSearch = !searchTerm ||
+        s.name.toLowerCase().includes(searchTerm) ||
+        s.track.toLowerCase().includes(searchTerm) ||
+        s.role.toLowerCase().includes(searchTerm) ||
+        s.skills.some(sk => sk.name.toLowerCase().includes(searchTerm)) ||
+        s.bio.toLowerCase().includes(searchTerm);
+      return matchTrack && matchSearch;
+    });
+
+    document.getElementById('resultCount').textContent = filtered.length;
+
+    if (filtered.length === 0) {
+      grid.innerHTML = `
+        <div class="no-results">
+          <i class="fas fa-search"></i>
+          <h3>No students found</h3>
+          <p>Try a different search term or filter.</p>
+        </div>`;
+      return;
+    }
+
+    grid.innerHTML = '';
+    filtered.forEach((s, i) => {
+      const card = document.createElement('div');
+      card.innerHTML = buildStudentCard(s, i);
+      grid.appendChild(card.firstElementChild);
+    });
+
+    // Animate in
+    grid.querySelectorAll('.student-card').forEach((c, i) => {
+      c.style.opacity = '0';
+      c.style.transform = 'translateY(30px)';
+      setTimeout(() => {
+        c.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+        c.style.opacity = '1';
+        c.style.transform = 'translateY(0)';
+      }, i * 80);
+    });
+  }
+
+  // Initial render
+  filterStudents();
+</script>
+</body>
+</html>

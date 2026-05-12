@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Student Profile — Deskon Academy</title>
+  <link rel="stylesheet" href="style.css"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+</head>
+<body>
+
+<div class="loading-screen" id="loadingScreen">
+  <div class="loading-rings">
+    <div class="loading-ring"></div>
+    <div class="loading-ring"></div>
+    <div class="loading-ring"></div>
+  </div>
+  <div class="loading-logo">Desk<span>on</span></div>
+  <div class="loading-bar-wrap"><div class="loading-bar"></div></div>
+</div>
+
+<div class="noise-overlay"></div>
+<div class="particles-bg" id="particlesBg"></div>
+
+<!-- NAVBAR -->
+<nav class="navbar" id="navbar">
+  <a href="index.html" class="nav-logo">
+    <div class="logo-icon"><i class="fas fa-graduation-cap"></i></div>
+    <span class="logo-text">Desk<span>on</span> Academy</span>
+  </a>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="index.html" class="nav-link">Home</a></li>
+    <li><a href="students.html" class="nav-link active">Students</a></li>
+    <li><a href="index.html#tracks" class="nav-link">Tracks</a></li>
+    <li><a href="index.html#about" class="nav-link">About</a></li>
+    <li><a href="index.html#about" class="nav-cta"><i class="fas fa-paper-plane"></i> Apply Now</a></li>
+  </ul>
+  <div class="hamburger" id="hamburger" onclick="toggleNav()">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- PROFILE CONTENT -->
+<div id="profileRoot"></div>
+
+<script src="students.js"></script>
+<script src="script.js"></script>
+<script>
+  function renderProfile() {
+    const params = new URLSearchParams(window.location.search);
+    const id = params.get('id');
+    const s = students.find(st => st.id === id);
+    const root = document.getElementById('profileRoot');
+
+    if (!s) {
+      root.innerHTML = `
+        <div class="not-found" style="padding-top:120px;">
+          <i class="fas fa-user-slash"></i>
+          <h2>Student not found</h2>
+          <p style="color:var(--muted);margin:8px 0 24px;">We couldn't find a student with ID: <strong>${id || 'unknown'}</strong></p>
+          <a href="students.html" class="btn-primary" style="display:inline-flex;">
+            <i class="fas fa-arrow-left"></i><span>Back to Directory</span>
+          </a>
+        </div>`;
+      return;
+    }
+
+    // Update page title
+    document.title = `${s.name} — Deskon Academy`;
+
+    const skillsHTML = s.skills.map(sk => `
+      <div class="skill-item">
+        <div class="skill-header">
+          <div class="skill-name"><i class="${sk.icon}"></i>${sk.name}</div>
+          <div class="skill-level">${sk.level}%</div>
+        </div>
+        <div class="skill-bar">
+          <div class="skill-bar-fill" data-level="${sk.level}" style="width:0%"></div>
+        </div>
+      </div>`).join('');
+
+    const projectsHTML = s.projects.map((p, i) => `
+      <div class="project-card reveal" style="animation-delay:${i * 0.1}s">
+        <div class="project-img">
+          <img src="${p.image}" alt="${p.title}" loading="lazy"/>
+          <div class="project-overlay"></div>
+          <div class="project-links">
+            <a href="${p.live}" class="project-link-btn" title="Live Demo"><i class="fas fa-external-link-alt"></i></a>
+            <a href="${p.github}" class="project-link-btn" title="GitHub"><i class="fab fa-github"></i></a>
+          </div>
+        </div>
+        <div class="project-body">
+          <div class="project-title">${p.title}</div>
+          <div class="project-desc">${p.description}</div>
+          <div class="project-tech">${p.tech.map(t => `<span class="tech-tag">${t}</span>`).join('')}</div>
+        </div>
+      </div>`).join('');
+
+    const certsHTML = s.certificates.map(c => `
+      <div class="cert-card reveal">
+        <div class="cert-img">
+          <img src="${c.image}" alt="${c.title}" loading="lazy"/>
+          <div class="cert-ribbon">Verified</div>
+        </div>
+        <div class="cert-body">
+          <div class="cert-title">${c.title}</div>
+          <div class="cert-issuer"><i class="fas fa-award"></i> ${c.issuer}</div>
+          <div class="cert-date"><i class="far fa-calendar-alt"></i> ${c.date}</div>
+        </div>
+      </div>`).join('');
+
+    const timelineHTML = s.timeline.map((t, i) => `
+      <div class="timeline-item reveal" style="animation-delay:${i * 0.1}s">
+        <div class="timeline-dot"><i class="${t.icon}" style="font-size:0.55rem;"></i></div>
+        <div class="timeline-date">${t.date}</div>
+        <div class="timeline-event">${t.event}</div>
+      </div>`).join('');
+
+    const interestsHTML = s.interests.map(int => `
+      <span class="interest-chip">${int}</span>`).join('');
+
+    root.innerHTML = `
+      <!-- HERO -->
+      <section class="profile-hero" style="padding-top:72px;">
+        <div class="profile-hero-bg">
+          <img src="${s.coverImage}" alt="Cover" loading="lazy"/>
+          <div class="profile-hero-bg-overlay"></div>
+          <div class="profile-hero-bg-glow"></div>
+        </div>
+
+        <div class="profile-hero-content">
+          <div class="profile-avatar-wrap">
+            <img src="${s.image}" alt="${s.name}" class="profile-avatar"/>
+            ${s.available
+              ? `<div class="available-badge"><i class="fas fa-circle"></i> Open to Work</div>`
+              : `<div class="not-available-badge">Not Available</div>`
+            }
+          </div>
+
+          <div class="profile-info">
+            <h1 class="profile-name">${s.name}</h1>
+            <div class="profile-role"><i class="fas fa-code"></i> ${s.role}</div>
+            <div class="profile-meta">
+              <div class="profile-meta-item"><i class="fas fa-layer-group"></i>${s.track}</div>
+              <div class="profile-meta-item"><i class="fas fa-users"></i>${s.cohort}</div>
+              <div class="profile-meta-item"><i class="fas fa-map-marker-alt"></i>Nigeria</div>
+            </div>
+            <div class="profile-socials">
+              <a href="mailto:${s.email}" class="social-btn" title="Email"><i class="fas fa-envelope"></i></a>
+              <a href="${s.linkedin}" class="social-btn" title="LinkedIn" target="_blank"><i class="fab fa-linkedin-in"></i></a>
+              <a href="${s.github}" class="social-btn" title="GitHub" target="_blank"><i class="fab fa-github"></i></a>
+              <a href="${s.portfolio}" class="social-btn" title="Portfolio" target="_blank"><i class="fas fa-globe"></i></a>
+              <a href="https://wa.me" class="social-btn" title="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+            </div>
+          </div>
+
+          <div class="profile-actions">
+            <a href="${s.cv}" class="btn-primary" style="padding:12px 24px;font-size:0.9rem;">
+              <i class="fas fa-download"></i><span>Download CV</span>
+            </a>
+            <a href="mailto:${s.email}" class="btn-outline" style="padding:12px 24px;font-size:0.9rem;">
+              <i class="fas fa-envelope"></i> Contact
+            </a>
+            <a href="students.html" class="back-btn" style="margin-bottom:0;margin-top:4px;">
+              <i class="fas fa-arrow-left"></i> All Students
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- PROFILE BODY -->
+      <div class="profile-container" style="padding-bottom:80px;">
+        <div class="profile-grid">
+
+          <!-- SIDEBAR -->
+          <div class="sidebar-sticky">
+
+            <!-- ABOUT -->
+            <div class="profile-card reveal">
+              <div class="profile-card-title">
+                <i class="fas fa-user"></i> About
+              </div>
+              <p class="about-text">${s.bio}</p>
+              <p class="about-text" style="margin-bottom:0;">${s.careerGoal}</p>
+              <div class="interest-chips">${interestsHTML}</div>
+            </div>
+
+            <!-- SKILLS -->
+            <div class="profile-card reveal delay-1">
+              <div class="profile-card-title">
+                <i class="fas fa-bolt"></i> Skills
+              </div>
+              ${skillsHTML}
+            </div>
+
+            <!-- QUICK CONTACT -->
+            <div class="profile-card reveal delay-2">
+              <div class="profile-card-title">
+                <i class="fas fa-at"></i> Quick Contact
+              </div>
+              <div style="display:flex;flex-direction:column;gap:12px;">
+                <a href="mailto:${s.email}" style="display:flex;align-items:center;gap:10px;font-size:0.88rem;color:var(--muted);transition:var(--transition);padding:10px 14px;background:rgba(255,255,255,0.03);border-radius:10px;border:1px solid var(--border);">
+                  <i class="fas fa-envelope" style="color:var(--primary-bright);width:16px;"></i>${s.email}
+                </a>
+                <a href="${s.linkedin}" target="_blank" style="display:flex;align-items:center;gap:10px;font-size:0.88rem;color:var(--muted);transition:var(--transition);padding:10px 14px;background:rgba(255,255,255,0.03);border-radius:10px;border:1px solid var(--border);">
+                  <i class="fab fa-linkedin-in" style="color:#0A66C2;width:16px;"></i>LinkedIn Profile
+                </a>
+                <a href="${s.github}" target="_blank" style="display:flex;align-items:center;gap:10px;font-size:0.88rem;color:var(--muted);transition:var(--transition);padding:10px 14px;background:rgba(255,255,255,0.03);border-radius:10px;border:1px solid var(--border);">
+                  <i class="fab fa-github" style="color:var(--text);width:16px;"></i>GitHub Profile
+                </a>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- MAIN CONTENT -->
+          <div style="display:flex;flex-direction:column;gap:28px;">
+
+            <!-- PROJECTS -->
+            <div class="profile-card reveal">
+              <div class="profile-card-title">
+                <i class="fas fa-rocket"></i> Projects
+                <span style="margin-left:auto;font-size:0.78rem;color:var(--muted);font-family:'Plus Jakarta Sans',sans-serif;font-weight:500;">${s.projects.length} projects</span>
+              </div>
+              <div class="projects-grid">${projectsHTML}</div>
+            </div>
+
+            <!-- CERTIFICATES -->
+            <div class="profile-card reveal">
+              <div class="profile-card-title">
+                <i class="fas fa-certificate"></i> Certificates
+                <span style="margin-left:auto;font-size:0.78rem;color:var(--muted);font-family:'Plus Jakarta Sans',sans-serif;font-weight:500;">${s.certificates.length} earned</span>
+              </div>
+              <div class="certs-grid">${certsHTML}</div>
+            </div>
+
+            <!-- TIMELINE -->
+            <div class="profile-card reveal">
+              <div class="profile-card-title">
+                <i class="fas fa-map-marked-alt"></i> Learning Journey
+              </div>
+              <div class="timeline">${timelineHTML}</div>
+            </div>
+
+            <!-- CONTACT CTA -->
+            <div class="contact-section reveal">
+              <div style="position:relative;z-index:2;">
+                <div style="font-size:2.5rem;margin-bottom:12px;">👋</div>
+                <h3 style="font-family:'Plus Jakarta Sans',sans-serif;font-size:1.5rem;font-weight:800;margin-bottom:8px;">Let's Work Together</h3>
+                <p style="color:var(--muted);max-width:480px;margin:0 auto 24px;font-size:0.95rem;line-height:1.7;">
+                  ${s.name.split(' ')[0]} is ${s.available ? 'currently open to internships and junior roles' : 'not available right now but open to networking'}.
+                  Reach out and let's start a conversation.
+                </p>
+                <div class="contact-email">${s.email}</div>
+                <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:24px;">
+                  <a href="mailto:${s.email}" class="btn-primary" style="display:inline-flex;">
+                    <i class="fas fa-paper-plane"></i><span>Send Email</span>
+                  </a>
+                  <a href="${s.linkedin}" target="_blank" class="btn-outline" style="display:inline-flex;">
+                    <i class="fab fa-linkedin-in"></i> Connect on LinkedIn
+                  </a>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    `;
+
+    // Trigger skill bar animations after render
+    setTimeout(() => {
+      document.querySelectorAll('.skill-bar-fill').forEach(bar => {
+        bar.style.width = bar.dataset.level + '%';
+      });
+      // Trigger reveal animations
+      initReveal();
+    }, 300);
+  }
+
+  renderProfile();
+</script>
+
+<!-- FOOTER -->
+<footer class="site-footer" style="position:relative;z-index:2;">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <div class="nav-logo" style="margin-bottom:12px;">
+        <div class="logo-icon" style="width:34px;height:34px;font-size:0.95rem;"><i class="fas fa-graduation-cap"></i></div>
+        <span class="logo-text">Desk<span>on</span> Academy</span>
+      </div>
+      <p>Nigeria's premier intensive tech training program.</p>
+    </div>
+    <div>
+      <div class="footer-col-title">Navigate</div>
+      <div class="footer-links">
+        <a href="index.html" class="footer-link">Home</a>
+        <a href="students.html" class="footer-link">Student Directory</a>
+      </div>
+    </div>
+    <div>
+      <div class="footer-col-title">Academy</div>
+      <div class="footer-links">
+        <a href="#" class="footer-link">Apply Now</a>
+        <a href="#" class="footer-link">Hire Graduates</a>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2024 Deskon Academy. Built with 🔵 in Nigeria.</span>
+    <div class="footer-socials">
+      <a href="#" class="footer-social"><i class="fab fa-twitter"></i></a>
+      <a href="#" class="footer-social"><i class="fab fa-linkedin-in"></i></a>
+      <a href="#" class="footer-social"><i class="fab fa-instagram"></i></a>
+      <a href="#" class="footer-social"><i class="fab fa-github"></i></a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
